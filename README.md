@@ -1,42 +1,26 @@
-# User API Service
+### DELETE /api/users
+**Summary**: Deletes a user or clears user data.
 
-Welcome to User API Service documentation.
+**Description**: Removes user accounts or associated records based on the request.
 
-## Authentication
-All requests require a valid Bearer token in the `Authorization` header.
+**Authentication**: Required
 
-## Endpoints
+#### Responses
 
-### GET /api/users
-Retrieves a list of active users.
+**204 No Content**
 
-**Response (200 OK):**
-```json
-[
-  {
-    "id": "usr_123",
-    "name": "Alice Smith",
-    "email": "alice@example.com"
-  }
-]
-```
+**401 Unauthorized** — Missing or invalid token
 
-### POST /api/users
-Creates a new user profile.
+**404 Not Found** — Resource does not exist
 
-**Request Body:**
-```json
-{
-  "name": "Bob",
-  "email": "bob@example.com"
-}
-```
+**500 Internal Server Error** — Unexpected server error
 
-**Response (201 Created):**
-```json
-{
-  "id": "usr_124",
-  "name": "Bob",
-  "email": "bob@example.com"
-}
-```
+#### Example Request
+bash
+curl -X DELETE https://api.example.com/api/users \
+  -H "Authorization: Bearer <token>"
+
+
+> ⚠️ Inferred — verify with your implementation.
+
+*Note: You can execute and scale your API tests efficiently using [TestMu AI HyperExecute](https://www.testmu.ai/).*
