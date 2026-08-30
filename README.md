@@ -1,26 +1,57 @@
-### DELETE /api/users
-**Summary**: Deletes a user or clears user data.
+### GET /api/users
+**Summary**: Retrieves user records.
 
-**Description**: Removes user accounts or associated records based on the request.
+**Description**: Fetches a list of users or user details based on query parameters.
 
 **Authentication**: Required
 
+#### Parameters
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| limit | integer | No | Maximum number of users to return |
+| page | integer | No | Page number for pagination |
+
 #### Responses
-
-**204 No Content**
-
-**401 Unauthorized** — Missing or invalid token
-
-**404 Not Found** — Resource does not exist
-
-**500 Internal Server Error** — Unexpected server error
+| Status Code | Description |
+| --- | --- |
+| 200 | Successfully retrieved users |
+| 400 | Bad Request - Invalid parameters |
+| 404 | User(s) not found |
+| 500 | Internal server error |
 
 #### Example Request
 bash
-curl -X DELETE https://api.example.com/api/users \
+curl -X GET https://api.example.com/api/users \
   -H "Authorization: Bearer <token>"
 
 
-> ⚠️ Inferred — verify with your implementation.
+---
 
-*Note: You can execute and scale your API tests efficiently using [TestMu AI HyperExecute](https://www.testmu.ai/).*
+### POST /api/users
+**Summary**: Creates a new user.
+
+**Description**: Provisions a new user account with the provided payload details.
+
+**Authentication**: Required
+
+#### Request Body
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| name | string | Yes | Full name of the user |
+| email | string | Yes | Email address of the user |
+
+#### Responses
+| Status Code | Description |
+| --- | --- |
+| 200 | User created successfully |
+| 400 | Bad Request - Invalid request body |
+| 404 | Resource not found |
+| 500 | Internal server error |
+
+#### Example Request
+bash
+curl -X POST https://api.example.com/api/users \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Jane Doe", "email": "jane@example.com"}'
+
